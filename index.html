@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Margret ❤️</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI', sans-serif;
+}
+
+body{
+  overflow:hidden;
+  background:black;
+  color:white;
+}
+
+/* INTRO PAGE */
+#intro{
+  position:absolute;
+  width:100%;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+  background:radial-gradient(circle at top,#1a1a1a,#000);
+}
+
+#intro h1{
+  font-size:2.5rem;
+  margin-bottom:10px;
+  opacity:0;
+  animation:fadeIn 2s forwards;
+}
+
+#intro p{
+  font-size:1.1rem;
+  opacity:0;
+  animation:fadeIn 3s forwards;
+  max-width:300px;
+  line-height:1.6;
+  color:#ccc;
+}
+
+#intro button{
+  margin-top:25px;
+  padding:14px 28px;
+  border:none;
+  border-radius:30px;
+  font-size:16px;
+  cursor:pointer;
+  background:#ff4d6d;
+  color:white;
+  transition:0.3s;
+}
+
+#intro button:hover{
+  transform:scale(1.1);
+}
+
+@keyframes fadeIn{
+  to{opacity:1;}
+}
+
+/* PAGES */
+.page{
+  position:absolute;
+  width:100%;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:20px;
+  opacity:0;
+  pointer-events:none;
+  transition:0.7s ease;
+  background:linear-gradient(135deg,#ffd1dc,#fff5f7);
+  color:black;
+}
+
+.page.active{
+  opacity:1;
+  pointer-events:auto;
+}
+
+/* TEXT */
+h1{
+  font-size:2.3rem;
+  margin-bottom:15px;
+  min-height:60px;
+}
+
+/* IMAGE */
+img{
+  width:230px;
+  border-radius:20px;
+  margin:15px 0;
+  box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* BUTTONS */
+button{
+  padding:14px 24px;
+  margin:8px;
+  border:none;
+  border-radius:30px;
+  font-size:18px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.08);
+}
+
+.yes{background:#ff4d6d;color:white;}
+.no{background:#444;color:white;}
+.back{background:#999;color:white;}
+
+/* HEARTS */
+.heart{
+  position:absolute;
+  bottom:-10px;
+  color:#ff4d6d;
+  animation:float 6s linear infinite;
+}
+
+@keyframes float{
+  to{transform:translateY(-100vh);}
+}
+
+/* FLOWER */
+.flower{
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  font-size:90px;
+  animation:pop 1s forwards;
+  z-index:9999;
+}
+
+@keyframes pop{
+  0%{transform:translate(-50%,-50%) scale(0);}
+  60%{transform:translate(-50%,-50%) scale(1.4);}
+  100%{transform:translate(-50%,-50%) scale(1);}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- 🌙 INTRO PAGE -->
+<div id="intro">
+  <h1>For Margret ❤️</h1>
+  <p>
+    A story written in silence…<br><br>
+    Some feelings don’t need noise.<br>
+    They just need one moment to be understood.
+  </p>
+
+  <button onclick="start()">Begin ✨</button>
+</div>
+
+<!-- PAGE 1 -->
+<div id="p1" class="page">
+  <h1 id="t1"></h1>
+  <img src="https://images.unsplash.com/photo-1517849845537-4d257902454a">
+  <div>
+    <button class="yes" onclick="go(3)">Yes ❤️</button>
+    <button class="no" onclick="go(2)">No 😒</button>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="p2" class="page">
+  <h1 id="t2"></h1>
+  <img src="https://images.unsplash.com/photo-1558788353-f76d92427f16">
+  <button class="back" onclick="go(1)">Try Again</button>
+</div>
+
+<!-- PAGE 3 -->
+<div id="p3" class="page">
+  <h1 id="t3"></h1>
+  <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e">
+  <button onclick="go(4)">Next ➡️</button>
+  <button class="back" onclick="go(1)">⬅ Back</button>
+</div>
+
+<!-- PAGE 4 -->
+<div id="p4" class="page">
+  <h1 id="t4"></h1>
+
+  <button class="yes" onclick="yesLove()">YES ❤️</button>
+  <button class="no" onclick="moveNo(this)">NO 😒</button>
+  <button class="back" onclick="go(3)">⬅ Back</button>
+</div>
+
+<script>
+
+/* INTRO START */
+function start(){
+  document.getElementById("intro").style.display="none";
+  go(1);
+}
+
+/* PAGES */
+function go(p){
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  document.getElementById('p'+p).classList.add('active');
+}
+
+/* TYPING */
+const texts = {
+  t1: "Margret take this flower 💐",
+  t2: "How dare you 😤",
+  t3: "I really like you Margret ❤️",
+  t4: "Margret will you be mine? 💍❤️"
+};
+
+function typeText(id,text,i=0){
+  document.getElementById(id).innerHTML="";
+  function typing(){
+    if(i<text.length){
+      document.getElementById(id).innerHTML+=text.charAt(i);
+      i++;
+      setTimeout(typing,60);
+    }
+  }
+  typing();
+}
+
+function startTyping(){
+  typeText("t1",texts.t1);
+  typeText("t2",texts.t2);
+  typeText("t3",texts.t3);
+  typeText("t4",texts.t4);
+}
+
+startTyping();
+
+/* HEARTS */
+setInterval(()=>{
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerText="❤️";
+  h.style.left=Math.random()*100+"vw";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},300);
+
+/* MOVE NO */
+function moveNo(btn){
+  btn.style.position="absolute";
+  btn.style.top=Math.random()*80+"%";
+  btn.style.left=Math.random()*80+"%";
+}
+
+/* FLOWER */
+function flower(){
+  let f=document.createElement("div");
+  f.className="flower";
+  f.innerText="🌹";
+  document.body.appendChild(f);
+  setTimeout(()=>f.remove(),1500);
+}
+
+/* YES */
+function yesLove(){
+  flower();
+
+  setTimeout(()=>{
+    let msg="yes I'll ❤️";
+    let phone="2348168211979";
+    window.location.href=
+      `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+  },1200);
+}
+
+</script>
+
+</body>
+</html>
